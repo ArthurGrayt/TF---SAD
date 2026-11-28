@@ -1,7 +1,7 @@
 // Importa o hook de estado do React
 import { useState } from 'react';
-// Importa o ícone de reinício da biblioteca lucide-react
-import { RotateCcw } from 'lucide-react';
+// Importa os ícones de alerta e reinício da biblioteca lucide-react
+import { AlertTriangle, RotateCcw } from 'lucide-react';
 // Importa os tipos e os valores iniciais padrão do experimento
 import {
   DEFAULT_EXPERIMENT_DATA,
@@ -16,21 +16,22 @@ import { PerformanceSection } from './PerformanceSection';
 
 // Define as propriedades esperadas pelo formulário principal de experimento
 interface ExperimentFormProps {
+  // Valores iniciais do formulário (permite preservar preenchimento após erro de rede)
+  initialData?: ExperimentFormData;
   // Callback chamado ao submeter o formulário para iniciar o carregamento e a predição
   onSubmitExperiment: (data: ExperimentFormData) => void;
-  // Mensagem de erro opcional exibida caso a chamada à API falhe
+  // Mensagem de erro opcional exibida no topo do card caso a chamada à API falhe
   errorMessage?: string | null;
 }
 
 // Componente principal que orquestra o formulário em grid balanceado sem scroll em desktop
 export function ExperimentForm({
+  initialData = DEFAULT_EXPERIMENT_DATA,
   onSubmitExperiment,
   errorMessage = null,
 }: ExperimentFormProps) {
-  // Estado completo com todos os campos do formulário iniciados com os valores padrão
-  const [formData, setFormData] = useState<ExperimentFormData>(
-    DEFAULT_EXPERIMENT_DATA,
-  );
+  // Estado completo com os campos do formulário preservando eventual preenchimento anterior
+  const [formData, setFormData] = useState<ExperimentFormData>(initialData);
 
   // Restaura todos os campos do formulário para os valores iniciais padrão
   const handleReset = () => {
@@ -67,6 +68,19 @@ export function ExperimentForm({
       <div className="bg-[#111920] rounded-2xl border-[1.5px] border-[#1F2E38] overflow-hidden shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
         {/* Formulário estruturado em coluna */}
         <form className="flex flex-col" onSubmit={handleSubmit}>
+          {/* Alerta discreto em vermelho no topo do card caso ocorra erro de conexão ou API */}
+          {errorMessage && (
+            <div
+              role="alert"
+              className="mx-5 sm:mx-6 mt-5 px-4 py-2.5 rounded-xl bg-rose-950/35 border border-rose-500/40 flex items-center gap-2.5 text-xs sm:text-sm text-rose-300"
+            >
+              {/* Ícone discreto de alerta */}
+              <AlertTriangle className="w-4 h-4 text-rose-400 shrink-0" />
+              {/* Mensagem explicando a falha de conexão ou erro da API */}
+              <span>{errorMessage}</span>
+            </div>
+          )}
+
           {/* Faixa superior dedicada à seleção do algoritmo em largura total */}
           <div className="px-5 py-5 sm:px-6 sm:py-5">
             {/* Bloco 1: Seleção do algoritmo preditivo */}
@@ -134,16 +148,6 @@ export function ExperimentForm({
               />
             </div>
           </div>
-
-          {/* Exibe alerta discreto caso a execução anterior tenha falhado */}
-          {errorMessage && (
-            <div
-              role="alert"
-              className="mx-5 sm:mx-6 mb-4 px-3.5 py-2.5 rounded-lg bg-rose-950/30 border border-rose-500/40 text-xs sm:text-sm text-rose-300"
-            >
-              {errorMessage}
-            </div>
-          )}
 
           {/* Rodapé compacto do cartão com ações de limpar e executar predição */}
           <footer className="bg-[#091016] border-t border-[#1F2E38] px-5 sm:px-6 py-4 rounded-b-2xl flex flex-col-reverse sm:flex-row items-center justify-between gap-3">

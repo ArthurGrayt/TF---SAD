@@ -10,19 +10,21 @@ import { LoadingState } from './components/LoadingState';
 import { ResultCard } from './components/ResultCard';
 // Importa a tela dedicada de histórico da sessão
 import { HistoryDrawer } from './components/HistoryDrawer';
-// Importa o serviço de predição e o timer mínimo de execução
+// Importa o serviço principal da API FastAPI e o conversor de payload
+import { buildPredictionRequest, predictDropout } from './services/api';
+// Importa o timer mínimo de exibição da tela de carregamento
 import {
-  executePredictionRequest,
   MINIMUM_LOADING_DURATION_MS,
   waitMinimumDuration,
 } from './services/predictionApi';
 // Importa os tipos de visualização, algoritmo, dados do formulário, resultado e histórico
-import type {
-  AlgorithmType,
-  AppView,
-  ExperimentFormData,
-  HistoryEntry,
-  PredictionResult,
+import {
+  DEFAULT_EXPERIMENT_DATA,
+  type AlgorithmType,
+  type AppView,
+  type ExperimentFormData,
+  type HistoryEntry,
+  type PredictionResult,
 } from './types/experiment';
 
 // Chave utilizada para persistir o histórico de experimentos no localStorage
@@ -54,6 +56,10 @@ export default function App() {
   );
   // Controla qual tela está ativa no fluxo ('form' | 'loading' | 'result' | 'history')
   const [view, setView] = useState<AppView>('form');
+  // Preserva os últimos dados preenchidos no formulário para não perdê-los em caso de erro
+  const [lastFormData, setLastFormData] = useState<ExperimentFormData>(
+    DEFAULT_EXPERIMENT_DATA,
+  );
   // Armazena o modelo selecionado para exibição na tela de carregamento
   const [activeModel, setActiveModel] = useState<AlgorithmType>('decision_tree');
   // Armazena o resultado retornado após a conclusão do Promise.all
@@ -76,20 +82,42 @@ export default function App() {
   const handleRunExperiment = async (data: ExperimentFormData) => {
     // Limpa qualquer erro anterior antes de iniciar a nova execução
     setErrorMessage(null);
+    // Salva os dados atuais para preservá-los caso a chamada falhe e volte ao formulário
+    setLastFormData({ ...data });
     // Registra o modelo escolhido para o badge do LoadingState
     setActiveModel(data.algoritmo);
     // Muda imediatamente para a tela de carregamento
     setView('loading');
 
     try {
+      // Converte e sanitiza os campos do formulário para o contrato exato do FastAPI
+      const requestPayload = buildPredictionRequest(data);
+
       // Aguarda em paralelo a resposta da API e a conclusão da animação mínima
-      const [prediction] = await Promise.all([
-        executePredictionRequest(data),
+      const [apiResponse] = await Promise.all([
+        predictDropout(requestPayload),
         waitMinimumDuration(MINIMUM_LOADING_DURATION_MS),
       ]);
 
+      // Converte a probabilidade de 0..1 para percentual 0..100 com uma casa decimal
+      const probabilidadePercentual = Number(
+        (apiResponse.probability * 100).toFixed(1),
+      );
+      // Define o instante de conclusão da predição
+      const executedAt = new Date().toISOString();
+
+      // Monta o objeto de resultado usado pelo ResultCard
+      const mappedResult: PredictionResult = {
+        algoritmo: apiResponse.model_used,
+        probabilidadeEvasao: probabilidadePercentual,
+        classificacao:
+          apiResponse.prediction === 1 ? 'alto_risco' : 'baixo_risco',
+        formData: { ...data },
+        executedAt,
+      };
+
       // Armazena o resultado obtido do modelo
-      setPredictionResult(prediction);
+      setPredictionResult(mappedResult);
 
       // Registra a nova rodada no topo do histórico com ID sequencial
       setHistory((prevHistory) => {
@@ -102,11 +130,11 @@ export default function App() {
         // Monta o registro completo para persistência e exibição na tela de histórico
         const newEntry: HistoryEntry = {
           id: nextId,
-          timestamp: prediction.executedAt,
-          algoritmo: prediction.algoritmo,
-          formData: prediction.formData,
-          classificacao: prediction.classificacao,
-          probabilidadeEvasao: prediction.probabilidadeEvasao,
+          timestamp: executedAt,
+          algoritmo: mappedResult.algoritmo,
+          formData: mappedResult.formData,
+          classificacao: mappedResult.classificacao,
+          probabilidadeEvasao: mappedResult.probabilidadeEvasao,
         };
 
         // Retorna o array atualizado mantendo o item mais recente no início
@@ -115,12 +143,16 @@ export default function App() {
 
       // Avança para a tela de resultado apenas após ambas as Promises concluírem
       setView('result');
-    } catch {
-      // Define mensagem amigável caso ocorra falha na chamada da API
-      setErrorMessage(
-        'Não foi possível concluir a predição. Verifique a conexão e tente novamente.',
-      );
-      // Retorna ao formulário para o usuário tentar novamente
+    } catch (error) {
+      // Extrai a mensagem retornada pelo serviço ou usa fallback amigável de conexão
+      const message =
+        error instanceof Error && error.message.trim() !== ''
+          ? error.message
+          : 'Não foi possível conectar ao servidor. Verifique se a API está online.';
+
+      // Exibe o alerta no topo do card mantendo os dados preenchidos no formulário
+      setErrorMessage(message);
+      // Sai da tela de carregamento e retorna ao formulário
       setView('form');
     }
   };
@@ -187,6 +219,7 @@ export default function App() {
           {/* Renderiza o formulário quando a tela ativa for 'form' */}
           {view === 'form' && (
             <ExperimentForm
+              initialData={lastFormData}
               onSubmitExperiment={handleRunExperiment}
               errorMessage={errorMessage}
             />
