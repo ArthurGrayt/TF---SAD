@@ -1,0 +1,155 @@
+/* Importa todas as utilidades e o motor do Tailwind CSS v4 */
+@import "tailwindcss";
+
+/* Define o bloco base para garantir comportamento consistente de layout */
+@layer base {
+  /* Remove margens e espaçamentos padrão do navegador e define a fonte Inter */
+  html,
+  body {
+    /* Zera a margem externa padrão */
+    margin: 0;
+    /* Zera o preenchimento interno padrão */
+    padding: 0;
+    /* Aplica a família tipográfica Inter com fallback sans-serif */
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* Configura o comportamento e as cores de fundo e texto do documento */
+  body {
+    /* Impede o efeito de elástico (bounce) ao rolar além dos limites */
+    overscroll-behavior: none;
+    /* Define o fundo escuro principal do tema Verde IFMG Minimalista */
+    background-color: #0A0F14;
+    /* Define a cor padrão do texto em branco puro */
+    color: #FFFFFF;
+  }
+}
+
+/* Define variáveis globais de curvas de animação do sistema */
+:root {
+  /* Curva forte de desaceleração para entradas e transições de UI */
+  --ease-out-ui: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Define a animação sutil de entrada única no carregamento da interface */
+@keyframes fade-in-up {
+  /* Estado inicial levemente deslocado para baixo e transparente */
+  from {
+    /* Inicia invisível para surgir suavemente */
+    opacity: 0;
+    /* Deslocamento vertical discreto de 8px */
+    transform: translateY(8px);
+  }
+  /* Estado final totalmente visível na posição natural */
+  to {
+    /* Opacidade completa */
+    opacity: 1;
+    /* Posição original sem deslocamento */
+    transform: translateY(0);
+  }
+}
+
+/* Animação de entrada única do card de carregamento partindo de escala natural */
+@keyframes loading-card-enter {
+  /* Estado inicial quase em tamanho real e levemente deslocado */
+  from {
+    /* Inicia transparente */
+    opacity: 0;
+    /* Escala sutil de 0.97 e pequeno deslocamento vertical */
+    transform: scale(0.97) translateY(6px);
+  }
+  /* Estado final assentado */
+  to {
+    /* Totalmente visível */
+    opacity: 1;
+    /* Escala e posição naturais */
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Animação discreta de confirmação ao concluir cada etapa */
+@keyframes step-check-in {
+  /* Estado inicial reduzido */
+  from {
+    /* Transparente */
+    opacity: 0;
+    /* Escala suave antes do assentamento */
+    transform: scale(0.82);
+  }
+  /* Estado final */
+  to {
+    /* Opacidade total */
+    opacity: 1;
+    /* Escala normal */
+    transform: scale(1);
+  }
+}
+
+/* Animação apenas de opacidade usada como fallback em movimento reduzido */
+@keyframes fade-only {
+  /* Inicia transparente */
+  from {
+    /* Opacidade zero */
+    opacity: 0;
+  }
+  /* Termina visível */
+  to {
+    /* Opacidade completa */
+    opacity: 1;
+  }
+}
+
+/* Classe utilitária aplicada ao bloco principal na montagem da tela */
+.animate-enter {
+  /* Executa a transição com curva desacelerada suave */
+  animation: fade-in-up 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Classe utilitária para entrada suave do card de carregamento */
+.animate-loading-card {
+  /* Executa a entrada única em 260ms usando a curva padrão da UI */
+  animation: loading-card-enter 260ms var(--ease-out-ui) both;
+}
+
+/* Classe utilitária para a aparição do ícone de check nas etapas concluídas */
+.animate-step-check {
+  /* Executa a confirmação em 180ms com desaceleração suave */
+  animation: step-check-in 180ms var(--ease-out-ui) both;
+}
+
+/* Respeita a preferência do usuário por redução de movimento */
+@media (prefers-reduced-motion: reduce) {
+  /* Desativa a animação de entrada mantendo o conteúdo visível imediatamente */
+  .animate-enter {
+    /* Remove a animação para evitar desconforto visual */
+    animation: none;
+  }
+
+  /* Substitui deslocamento e escala por fade simples no card e nos checks */
+  .animate-loading-card,
+  .animate-step-check {
+    /* Mantém a transição apenas por opacidade */
+    animation-name: fade-only;
+  }
+}
+
+/* Oculta a barra de rolagem visual mantendo a funcionalidade de scroll */
+::-webkit-scrollbar {
+  /* Remove a exibição da barra de rolagem em navegadores WebKit */
+  display: none;
+}
+
+/* Remove as setas nativas dos inputs numéricos em navegadores WebKit/Blink */
+.no-spinner::-webkit-inner-spin-button,
+.no-spinner::-webkit-outer-spin-button {
+  /* Oculta o controle nativo de incremento/decremento */
+  -webkit-appearance: none;
+  /* Zera a margem residual do spinner */
+  margin: 0;
+}
+
+/* Remove as setas nativas dos inputs numéricos no Firefox */
+.no-spinner {
+  /* Força aparência de campo de texto simples */
+  -moz-appearance: textfield;
+}
