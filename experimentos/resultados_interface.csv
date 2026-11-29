@@ -1,0 +1,25 @@
+caso,gabarito,model_used,prediction,label,probability
+C01,1,decision_tree,1,Evasão,0.7931034482758621
+C01,1,logistic_regression,1,Evasão,0.8291257845820664
+C02,1,decision_tree,1,Evasão,0.987220447284345
+C02,1,logistic_regression,1,Evasão,0.9966584279919533
+C03,1,decision_tree,1,Evasão,0.8888888888888888
+C03,1,logistic_regression,1,Evasão,0.8772597499110857
+C04,1,decision_tree,1,Evasão,0.7931034482758621
+C04,1,logistic_regression,1,Evasão,0.9374343207164455
+C05,1,decision_tree,1,Evasão,0.987220447284345
+C05,1,logistic_regression,1,Evasão,0.973869195833525
+C06,1,decision_tree,1,Evasão,0.9736842105263158
+C06,1,logistic_regression,1,Evasão,0.9973110603764661
+C07,0,decision_tree,0,Tendência à Formatura,0.08705882352941176
+C07,0,logistic_regression,0,Tendência à Formatura,0.30634272295794013
+C08,0,decision_tree,1,Evasão,0.82
+C08,0,logistic_regression,1,Evasão,0.5708469798576566
+C09,0,decision_tree,0,Tendência à Formatura,0.23673469387755103
+C09,0,logistic_regression,0,Tendência à Formatura,0.3461881847680249
+C10,0,decision_tree,0,Tendência à Formatura,0.08705882352941176
+C10,0,logistic_regression,0,Tendência à Formatura,0.16487615317717147
+C11,0,decision_tree,0,Tendência à Formatura,0.08705882352941176
+C11,0,logistic_regression,0,Tendência à Formatura,0.08546725120122772
+C12,0,decision_tree,0,Tendência à Formatura,0.2857142857142857
+C12,0,logistic_regression,0,Tendência à Formatura,0.31395774208002275
