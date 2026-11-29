@@ -271,48 +271,48 @@ export function HistoryDrawer({ items, onBack, onClear }: HistoryDrawerProps) {
                   // Cor de destaque semântico do valor
                   valueClass: string;
                 }> = [
-                  {
-                    label: 'Idade',
-                    value: `${idadeMatricula} anos`,
-                    valueClass: 'text-[#E2E8F0]',
-                  },
-                  {
-                    label: 'Gênero',
-                    value: genero === '1' ? 'Masculino' : 'Feminino',
-                    valueClass: 'text-[#E2E8F0]',
-                  },
-                  {
-                    label: 'Nota média',
-                    value: `${notaMedia} / 20`,
-                    valueClass: 'text-[#E2E8F0]',
-                  },
-                  {
-                    label: 'Aprovadas',
-                    value: `${disciplinasAprovadas}`,
-                    valueClass: 'text-[#E2E8F0]',
-                  },
-                  {
-                    label: 'Mensalidade',
-                    value: mensalidadeEmDia ? 'Sim' : 'Não',
-                    valueClass: mensalidadeEmDia
-                      ? 'text-emerald-400'
-                      : 'text-rose-400',
-                  },
-                  {
-                    label: 'Bolsista',
-                    value: isBolsista ? 'Sim' : 'Não',
-                    valueClass: isBolsista
-                      ? 'text-emerald-400'
-                      : 'text-[#94A3B8]',
-                  },
-                  {
-                    label: 'Dívidas',
-                    value: possuiDividas ? 'Sim' : 'Não',
-                    valueClass: possuiDividas
-                      ? 'text-rose-400'
-                      : 'text-emerald-400',
-                  },
-                ];
+                    {
+                      label: 'Idade',
+                      value: `${idadeMatricula} anos`,
+                      valueClass: 'text-[#E2E8F0]',
+                    },
+                    {
+                      label: 'Gênero',
+                      value: genero === '1' ? 'Masculino' : 'Feminino',
+                      valueClass: 'text-[#E2E8F0]',
+                    },
+                    {
+                      label: 'Nota média',
+                      value: `${notaMedia} / 20`,
+                      valueClass: 'text-[#E2E8F0]',
+                    },
+                    {
+                      label: 'Aprovadas',
+                      value: `${disciplinasAprovadas}`,
+                      valueClass: 'text-[#E2E8F0]',
+                    },
+                    {
+                      label: 'Mensalidade',
+                      value: mensalidadeEmDia ? 'Sim' : 'Não',
+                      valueClass: mensalidadeEmDia
+                        ? 'text-emerald-400'
+                        : 'text-rose-400',
+                    },
+                    {
+                      label: 'Bolsista',
+                      value: isBolsista ? 'Sim' : 'Não',
+                      valueClass: isBolsista
+                        ? 'text-emerald-400'
+                        : 'text-[#94A3B8]',
+                    },
+                    {
+                      label: 'Dívidas',
+                      value: possuiDividas ? 'Sim' : 'Não',
+                      valueClass: possuiDividas
+                        ? 'text-rose-400'
+                        : 'text-emerald-400',
+                    },
+                  ];
 
                 // Renderiza o card em 2 faixas sem caixas aninhadas e com filete lateral semântico
                 return (
