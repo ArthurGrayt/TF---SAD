@@ -16,7 +16,7 @@ runs = pd.read_csv(root / "resultados_interface.csv")
 cases = pd.read_csv(root / "casos_interface.csv")
 models = {"decision_tree": "Árvore de Decisão", "logistic_regression": "Regressão Logística"}
 source = "https://doi.org/10.24432/C5MC89"
-repo = "https://github.com/Vitorhrm/radar-de-evasao-sad"
+repo = "https://github.com/ArthurGrayt/TF---SAD/tree/backend-radar-evasao"
 navy = colors.HexColor("#152b35")
 green = colors.HexColor("#176448")
 styles = getSampleStyleSheet()
@@ -76,7 +76,7 @@ p("A classificação usa evasão (Dropout = 1) e formatura (Graduate = 0). Estud
 p("A Árvore de Decisão usa profundidade máxima de 5 e no mínimo 15 amostras por folha. A Regressão Logística padroniza idade, disciplinas aprovadas e nota com parâmetros obtidos no treino. Ambas usam as mesmas sete entradas e classificam como evasão quando a probabilidade estimada é de pelo menos 50%.")
 p("Código-fonte", "Heading2")
 p(f'<a href="{repo}" color="#176448">{repo}</a>')
-p("O repositório é privado. A consulta ao código depende de acesso concedido pelo proprietário.")
+p("O código está disponível na branch backend-radar-evasao do repositório público do projeto.")
 
 story.append(PageBreak())
 p("Como usar a interface", "Title")
