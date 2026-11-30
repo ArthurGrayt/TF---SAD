@@ -8,7 +8,7 @@ from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
 from reportlab.lib.units import mm
 from reportlab.platypus import Image, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle
 
-from backend.experiment import measure
+from backend.experiment import calcular_metricas
 
 root = Path("experimentos")
 data = json.loads((root / "metricas_teste.json").read_text(encoding="utf-8"))
@@ -105,7 +105,7 @@ for case in cases.itertuples():
 table(rows, [50, 70, 66, 110, 128])
 p("Gabarito e previsão: 1 = evasão e 0 = formatura. O percentual é a probabilidade de evasão.")
 interface_metrics = {
-    model: measure(group["gabarito"], group["prediction"])
+    model: calcular_metricas(group["gabarito"], group["prediction"])
     for model, group in runs.groupby("model_used")
 }
 metric_table(interface_metrics)
